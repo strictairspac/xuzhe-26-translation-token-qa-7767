@@ -14,6 +14,30 @@ export type Result = { headline: string; summary: string; metrics: Metric[]; fin
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
+export type ScanEntryStatus = 'pending' | 'scanning' | 'done' | 'stale'
+export type ScanEntry = {
+  id: string
+  fingerprint: string
+  status: ScanEntryStatus
+  finding: Finding
+  mark: Mark
+  invalid: boolean
+  differences: number
+  signatures: number
+}
+export type ScanSessionStatus = 'idle' | 'scanning' | 'paused' | 'error' | 'done'
+export type ScanSession = {
+  id: string
+  scenario: string
+  parameters: Parameters
+  selected: string[]
+  ruleVersion: number
+  entries: ScanEntry[]
+  status: ScanSessionStatus
+  at: string
+  completedAt?: string
+  error?: string
+}
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role; scan?: ScanSession }

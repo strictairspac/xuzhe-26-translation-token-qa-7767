@@ -28,6 +28,15 @@
 .scenario[aria-pressed=true] { background: var(--panel-strong); border-color: var(--accent); }
 .scenario small { font-size: 12px; }
 
+.scan-panel .scan-meta { font-size: 13px; color: var(--muted); margin: 8px 0; }
+.scan-bar { height: 12px; background: color-mix(in oklch,var(--line),var(--panel) 55%); overflow: hidden; margin: 12px 0 6px; }
+.scan-bar span { display: block; height: 100%; background: var(--accent); transition: width .18s ease; }
+.scan-entries { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; max-height: 320px; overflow: auto; }
+.scan-entries li { display: flex; justify-content: space-between; align-items: start; gap: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.scan-entries small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.checklist .pill { margin-left: auto; font-size: 11px; }
+.checklist label:has(.pill) { display: flex; align-items: center; gap: 7px; }
+
 .plot-diagram { display: block; width: 100%; max-height: 255px; margin: 0 auto 14px; background: var(--panel); border: 1px solid var(--line); }
 .plot-diagram rect { fill: var(--panel-strong); stroke: var(--line); vector-effect: non-scaling-stroke; }
 .plot-diagram [data-tone=good] rect { fill: color-mix(in oklch, var(--accent) 25%, var(--panel)); stroke: var(--accent); }
